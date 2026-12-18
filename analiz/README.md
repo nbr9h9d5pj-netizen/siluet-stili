@@ -20,6 +20,7 @@ Tarih: 17 Kasım 2026. Thumbnail analizi kapsam dışı.
 | [yorum_analizi.md](yorum_analizi.md) | 139 yorumun temaları, beğenilerin nereye gittiği, izleyici |
 | [taklitciler.md](taklitciler.md) | "İlk kanal" iddiasının kontrolü, 57 kopya kanal (20'si Türkçe) |
 | [gorsel.md](gorsel.md) | Görüntünün kare kare ölçümü: referans ve bizim kopya yan yana; kapanıp açılan sinema bandı, bant kapalıyken renk ve ses |
+| [instagram_viral.md](instagram_viral.md) | Instagram'da son dönem viral "What if" Reels'leri: konular ve üç videonun saniye saniye ölçümü (açı, ışık, ses) |
 
 Ham veri `veri/` klasöründe: `kanal.json`, `metin.json`, `gorsel_*.json`, `bant_*.json`, `yorumlar_*.json`, `taklitciler_veri.json`.
 

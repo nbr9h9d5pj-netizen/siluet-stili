@@ -1,0 +1,10 @@
+{
+  "tarih": "2026-12-18",
+  "yontem": "1/8 sn'de bir kare, 72x128; ses 20 ms. Araç: araclar/instagram_olcum.js",
+  "videolar": {
+    "iq_100m": {"hesap": "2d_click", "kod": "DgKni3TPod3", "izlenme": "2,6 Mn", "begeni": 296000, "dur":159.1,"p5":0.021,"p50":0.089,"p95":0.41,"dark":35.9,"bright":0.4,"C50":22.6,"C90":31.4,"warm":0.6,"purple":82.1,"blue":2.2,"sil":1.9,"vign":0.231,"letterboxPct":41.1,"cuts":53,"cutsPer10s":3.33,"avgShot":2.95,"cam":{"static":91.1,"push":4.4,"pull":3.6,"pan":0.9},"audio":{"loudP95":-12,"voicedPct":34.7,"gapLevelMed":-35,"sylPerSec":3.3,"pausesPerMin":20.4,"pauseMed":0.56},
+      "kesmeler": [1.4,5.0,7.9,10.4,14.9,17.5,18.6,21.3,25.6,27.3,30.1,33.0,38.1,42.6,46.6,48.5,50.4,54.1,56.0,57.9,59.5,64.6,65.0,67.5,69.0,70.8,74.6,76.5,79.3,80.5,80.9,81.3,81.6,87.1,88.6,93.6,97.1,100.9,102.1,128.8,133.0,136.0,137.4,138.5,142.4,143.4,145.0,147.1,148.1,149.0,149.9,150.3,156.3]},
+    "default_route": {"hesap": "rob.motion.studio", "kod": "DgLcx2RIRFp", "izlenme": "5,7 Mn", "begeni": 134000, "dur":20.6,"p5":0.019,"p50":0.069,"p95":0.451,"dark":48.4,"bright":1.7,"C50":8.7,"C90":13,"warm":0.8,"purple":0.1,"blue":15,"sil":41.5,"vign":0.272,"letterboxPct":30.7,"cuts":1,"cutsPer10s":0.48,"avgShot":10.31,"cam":{"static":70.9,"push":14.2,"pull":9,"pan":6},"audio":{"loudP95":-13.5,"voicedPct":59,"floorP10":-18.5,"sylPerSec":2.33,"pausesPerMin":0,"not":"seslendirme yok, sürekli müzik"},"kesmeler":[13.5]},
+    "bunker": {"hesap": "stickmotion.anim", "kod": "DfX-dKjBRDz", "begeni": 43000, "dur":73.8,"p5":0.026,"p50":0.133,"p95":0.563,"dark":30.2,"bright":1.9,"C50":3.6,"C90":12.9,"warm":3.6,"purple":0,"blue":1.9,"sil":45,"vign":0.295,"letterboxPct":4.9,"cuts":21,"cutsPer10s":2.85,"avgShot":3.35,"cam":{"static":97.2,"push":0.5,"pull":2,"pan":0.4},"audio":{"loudP95":-12,"voicedPct":36.8,"gapLevelMed":-35.2,"sylPerSec":2.89,"pausesPerMin":25.2,"pauseMed":0.38}}
+  }
+}
