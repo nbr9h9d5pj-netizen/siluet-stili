@@ -26,6 +26,13 @@ python audio/mix.py ../stories/<story>                      # voice + score + sf
 node render.mjs <story> --name=<story>_v1                   # 1920x1080, 24 fps, ~3 min for 40 s
 ```
 
+## Vertical Reels / Shorts (9:16)
+- A story sets `export const SIZE = [1080, 1920]` (default 1920×1080). The overlay draws in those coordinates; bars and lens blur scale with the short side.
+- No voice: `LINES = []` and no `voice/` folder; the words go on screen as 1–3 word captions (one yellow word), as on the Instagram references (`analiz/instagram_viral.md`).
+- Own music: `stories/<story>/audio/score.py` replaces the Uykusuz score; it runs inside mix.py with its helpers (chord, piano, bell, pluck, pad, boom, whoosh, noise, band, put, hz) and may define `ambience(amb, seg)`.
+- Rendering 1080×1920 with the software GPU on Linux takes ~1 min per second of film; render in the background.
+- Example: `stories/iq10/` (22 s, "Ya IQ'n her gün 10 katına çıksaydı?").
+
 ## The style in numbers (measured on the reference hooks, `analiz/gorsel.md`)
 - Letterbox on every frame: 62 px top and bottom at rest, 128 px while the hero's ability is at work (`look.tight`).
   - Closing takes 4 frames (2–10 measured, median 4–6), opening 5 (3–6 measured), both eased. The picture is not zoomed: the bars slide over it.

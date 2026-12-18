@@ -10,7 +10,9 @@ SR = 48000
 story = pathlib.Path(sys.argv[1]); AUD = story / 'audio'
 cfg = json.load(open(AUD / 'cues.json', encoding='utf-8'))
 DUR = cfg['DUR']; N = int(DUR * SR)
-who = {L['id']: L.get('kim', 'anlatici') for L in json.load(open(story / 'voice' / 'satirlar.json', encoding='utf-8'))}
+# who speaks each line; a story with no voice (music and on-screen text only) has no voice/satirlar.json
+SATIR = story / 'voice' / 'satirlar.json'
+who = {L['id']: L.get('kim', 'anlatici') for L in json.load(open(SATIR, encoding='utf-8'))} if SATIR.exists() else {}
 rng = np.random.default_rng(11)
 
 def load(p, af=None):
@@ -125,6 +127,10 @@ chord(35.8, ['C3', 'G3', 'E4', 'G4'], 2.4, .065, 1500)
 chord(38.0, ['D3', 'A3', 'F4'], 2.2, .06, 1300)
 for i, n in enumerate(['F5', 'E5', 'D5', 'C5', 'A4', 'C5', 'D5', 'E5', 'F5', 'A5', 'G5', 'F5']): put(mus, 31.2 + i * B * .9, piano(hz(n), 1.6, .55))
 mus = reverb(mus, 2.4, .3)
+# a story can bring its own score: <story>/audio/score.py fills `mus` with the instruments above (chord, piano, bell, pluck, ...)
+# and may define ambience(amb, seg) for its own room tone. Without it the Uykusuz score above plays.
+SCORE = story / 'audio' / 'score.py'
+if SCORE.exists(): mus = np.zeros(N); exec(SCORE.read_text(encoding='utf-8')); mus = reverb(mus, 2.4, .3)
 
 # ------------------------------------------------------------------ sfx
 sfx = np.zeros(N)
@@ -167,12 +173,15 @@ for c in cfg['cues']:
     elif s == 'ac': put(sfx, t0, whoosh(.4, 500, 2600, .07))
 # ambience: city night outside, room tone inside, birds at dawn
 amb = np.zeros(N)
-def seg(a, b, x, g): put(amb, a, x[:int((b - a) * SR)] * np.minimum(1, np.minimum(np.arange(int((b - a) * SR)) / (.3 * SR), (int((b - a) * SR) - np.arange(int((b - a) * SR))) / (.3 * SR))), g)
+def seg(a, b, x, g):
+    if b - a <= 0: return  # a span past the end of a short story
+    put(amb, a, x[:int((b - a) * SR)] * np.minimum(1, np.minimum(np.arange(int((b - a) * SR)) / (.3 * SR), (int((b - a) * SR) - np.arange(int((b - a) * SR))) / (.3 * SR))), g)
 city = band(noise(N), 80, 900); seg(0, 7.4, city, .05); seg(30.4, DUR, city, .04)
 room = band(noise(N), 60, 400); seg(7.4, 22.4, room, .025)
 for j in range(14):
     tt = 30.6 + rng.uniform(0, 9); n = int(.12 * SR); x = np.arange(n) / SR
     put(amb, tt, np.sin(2 * np.pi * np.cumsum(3200 + 1400 * np.sin(x * 90)) / SR) * env(n, .005, .04) * .05)
+if SCORE.exists() and 'ambience' in globals(): amb[:] = 0; ambience(amb, seg)
 
 # ------------------------------------------------------------------ duck music under the voice, sum, loudness
 vo_env = np.zeros(N)
