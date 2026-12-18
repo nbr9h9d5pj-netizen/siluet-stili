@@ -31,6 +31,8 @@ node render.mjs <story> --name=<story>_v1                   # 1920x1080, 24 fps,
 - No voice: `LINES = []` and no `voice/` folder; the words go on screen as 1–3 word captions (one yellow word), as on the Instagram references (`analiz/instagram_viral.md`).
 - Own music: `stories/<story>/audio/score.py` replaces the Uykusuz score; it runs inside mix.py with its helpers (chord, piano, bell, pluck, pad, boom, whoosh, noise, band, put, hz) and may define `ambience(amb, seg)`.
 - Rendering 1080×1920 with the software GPU on Linux takes ~1 min per second of film; render in the background.
+- Reels kit: `stories/_kit/reel.js` lays a story out from beats (shot type + the lines said in it + captions + overlays), with line lengths from `voice/sure.json`; `_kit/score.py` lays the music out from the story's cues. Examples: `stories/gelecek`, `stories/hafiza`, `stories/dusunce`.
+- English voice: `voice/tts.py` (Kokoro, local) writes `voice/satir/*.wav` and `voice/sure.json`.
 - Example: `stories/iq10/` (22 s, "Ya IQ'n her gün 10 katına çıksaydı?").
 
 ## The style in numbers (measured on the reference hooks, `analiz/gorsel.md`)
